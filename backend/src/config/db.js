@@ -6,7 +6,10 @@ dotenv.config();
 const { Pool } = pg;
 
 const connectionString =
-  process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL || '';
+  process.env.DATABASE_URL ||
+  process.env.NETLIFY_DB_URL ||
+  process.env.NETLIFY_DATABASE_URL ||
+  '';
 
 const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const isProduction = process.env.NODE_ENV === 'production';
