@@ -1,28 +1,40 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import HomePage from './pages/HomePage.jsx';
-import PlayPage from './pages/PlayPage.jsx';
-import RankingPage from './pages/RankingPage.jsx';
-import AdminLoginPage from './pages/AdminLoginPage.jsx';
-import AdminDashboard from './pages/AdminDashboard.jsx';
-import AdminSessionPage from './pages/AdminSessionPage.jsx';
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ToastProvider } from './components/ui/Toast';
+import LandingPage from './pages/LandingPage';
+import AuthPage from './pages/AuthPage';
+import PlayPage from './pages/PlayPage';
+import FinishLeaderboardPage from './pages/FinishLeaderboardPage';
+import GuruDashboardPage from './pages/guru/GuruDashboardPage';
+import GuruSoalPage from './pages/guru/GuruSoalPage';
+import GuruMonitorPage from './pages/guru/GuruMonitorPage';
 
 export default function App() {
   return (
-    <Routes>
-      {/* Rute Mode Siswa (Passwordless via Kode_Kelas) */}
-      <Route path="/" element={<HomePage />} />
-      <Route path="/play" element={<PlayPage />} />
-      <Route path="/play/:kodeKelas" element={<PlayPage />} />
-      <Route path="/ranking" element={<RankingPage />} />
-      <Route path="/ranking/:kodeKelas" element={<RankingPage />} />
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Halaman Publik & Autentikasi */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/admin/login" element={<Navigate to="/auth?tab=guru" replace />} />
 
-      {/* Rute Mode Guru / Admin */}
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/admin/dashboard" element={<AdminDashboard />} />
-      <Route path="/admin/sessions/:sessionId" element={<AdminSessionPage />} />
+          {/* Alur Siswa — Direct-to-Play (Tanpa Dashboard Siswa) */}
+          <Route path="/play" element={<PlayPage />} />
+          <Route path="/play/:kodeKelas" element={<PlayPage />} />
+          <Route path="/play/:kodeKelas/selesai" element={<FinishLeaderboardPage />} />
+          <Route path="/ranking/:kodeKelas" element={<FinishLeaderboardPage />} />
 
-      {/* Fallback */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+          {/* Portal Admin Guru — Dashboard Lengkap */}
+          <Route path="/guru/dashboard" element={<GuruDashboardPage />} />
+          <Route path="/guru/sesi/:id/soal" element={<GuruSoalPage />} />
+          <Route path="/guru/sesi/:id/monitor" element={<GuruMonitorPage />} />
+          <Route path="/admin/dashboard" element={<Navigate to="/guru/dashboard" replace />} />
+
+          {/* Fallback */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ToastProvider>
   );
 }

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  previewSessionByCode,
   joinSession,
   getSessionQuestions,
   checkAnswer,
@@ -7,6 +8,9 @@ import {
 } from '../controllers/gameController.js';
 
 const router = Router();
+
+// GET /api/game/preview/:kodeKelas
+router.get('/preview/:kodeKelas', previewSessionByCode);
 
 // POST /api/game/join
 router.post('/join', joinSession);

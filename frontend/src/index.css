@@ -1,3 +1,195 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import './styles/fonts.css';
+
+@theme {
+  /* Core Palette - Soft Sky & Lavender (WAJIB) */
+  --color-sky-bg: #E6EEF5;
+  --color-surface: #FFFFFF;
+  --color-board: #2B3A4A;
+  --color-board-slot: #36485C;
+  --color-key-gold: #D99B26;
+  --color-key-gold-bg: #FFF8E7;
+  --color-student: #2B7A78;
+  --color-student-hover: #226462;
+  --color-teacher: #4F5D8A;
+  --color-teacher-hover: #3F4B73;
+  --color-ink: #242B35;
+  --color-ink-muted: #5A6577;
+
+  /* Semantic Status */
+  --color-success: #3D8B68;
+  --color-success-bg: #E3F3EC;
+  --color-danger: #C95353;
+  --color-danger-bg: #FBE9E9;
+  --color-locked: #8A99AD;
+  --color-locked-bg: #DCE5EE;
+
+  /* Decorative Soft Lavender / Scrapbook Accents */
+  --color-lavender-cloud: #DCE4F2;
+  --color-tape-warm: #EED4A6;
+  --color-tape-lavender: #C7D0E8;
+  --color-tape-mint: #BCE0D7;
+
+  /* Typography */
+  --font-display: 'M PLUS Rounded 1c', 'M PLUS 1p', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sky-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* =========================================================
+ * Utility Classes: Gaya Retro Notebook & Puzzle Lock In!
+ * ========================================================= */
+
+.retro-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0px var(--color-ink);
+}
+
+.retro-card-lg {
+  background-color: var(--color-surface);
+  border: 2.5px solid var(--color-ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0px var(--color-ink);
+}
+
+.retro-btn {
+  font-family: var(--font-display);
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px var(--color-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.retro-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--color-ink);
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--color-ink);
+}
+
+.retro-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0px var(--color-ink);
+}
+
+/* Lined Notebook Paper Pattern (Referensi PDF Hal. 1 - Rapi & Tajam) */
+.notebook-paper {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    #e6eef5 35px,
+    #e6eef5 36.5px
+  );
+  border: 3px solid var(--color-ink);
+  box-shadow: 8px 8px 0px var(--color-ink);
+}
+
+.notebook-paper-sm {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    #eaf0f7 27px,
+    #eaf0f7 28px
+  );
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0px var(--color-ink);
+}
+
+/* Latar titik scrapbook nyaman untuk layar lebar agar hangat & tidak kosong */
+.sky-dot-bg {
+  background-color: var(--color-sky-bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(199, 208, 232, 0.45) 0%, transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(188, 224, 215, 0.4) 0%, transparent 36%),
+    radial-gradient(rgba(79, 93, 138, 0.2) 1.6px, transparent 1.6px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Washi Tape Sticker */
+.washi-tape {
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0px rgba(36, 43, 53, 0.35);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dce5ee;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8a99ad;
+  border-radius: 999px;
+  border: 2px solid #dce5ee;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a6577;
+}
+
+/* Kilau cahaya melintas di atas kunci emas Logo Lock In! */
+@keyframes key-shimmer-sweep {
+  0%,
+  58% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(140%) skewX(-22deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(140%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-key-shimmer {
+  animation: key-shimmer-sweep 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

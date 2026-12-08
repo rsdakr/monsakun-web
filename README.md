@@ -80,9 +80,27 @@ Sesuaikan variabel di `frontend/.env`:
 ├── .gitattributes
 ├── .gitignore
 ├── README.md
+├── netlify.toml
+├── netlify/
+│   └── functions/
+│       └── api.mjs
 ├── database/
 │   ├── schema.sql
 │   └── seed.sql
 ├── backend/
 └── frontend/
 ```
+
+## Deployment di Netlify (Full-Stack)
+Proyek ini sudah dikonfigurasi melalui `netlify.toml` agar Frontend (`frontend/dist`) dan Backend Express (`netlify/functions/api.mjs`) berjalan bersama di Netlify:
+
+1. **Siapkan Database PostgreSQL Cloud (Neon / Netlify DB):**
+   - Jalankan `database/schema.sql` dan `database/seed.sql` pada SQL Editor Neon / Netlify DB.
+2. **Push ke GitHub & Hubungkan ke Netlify:**
+   - Import repositori GitHub di dashboard Netlify. Netlify otomatis membaca `netlify.toml`.
+3. **Atur Environment Variables di Netlify Dashboard:**
+   - `DATABASE_URL`: Connection string PostgreSQL Neon / Netlify DB (atau gunakan `NETLIFY_DATABASE_URL` dari integrasi Netlify DB).
+   - `JWT_SECRET`: String acak panjang untuk signing token JWT guru.
+   - `CLIENT_URL`: URL site Netlify Anda (misal `https://nama-site.netlify.app`).
+   *(Catatan: `frontend/.env.production` sudah mengatur `VITE_API_BASE_URL=/api` sehingga frontend otomatis memanggil `/api/*` di domain yang sama).*
+

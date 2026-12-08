@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <!-- Puzzle Piece Body (Teal Cyan - 4-way classic piece, Tanpa Bola Mata) -->
+  <path
+    d="M36 34 H56 C56 21 63 14 72 14 C81 14 88 21 88 34 H106 C111 34 115 38 115 43 V58 C125 58 131 64 131 72 C131 80 125 86 115 86 V103 C115 108 111 112 106 112 H88 C88 123 81 129 72 129 C63 129 56 123 56 112 H36 C31 112 27 108 27 103 V86 C17 86 11 80 11 72 C11 64 17 58 27 58 V43 C27 38 31 34 36 34 Z"
+    fill="#2B7A78"
+    stroke="#242B35"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Soft teal highlight -->
+  <path
+    d="M39 42 H52 M92 42 H104"
+    stroke="#52ACA9"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.65"
+  />
+</svg>

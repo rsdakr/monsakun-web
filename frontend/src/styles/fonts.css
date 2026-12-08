@@ -1,0 +1,23 @@
+/* Local bundled fonts via @fontsource (offline-ready, subset latin agar super ringan) */
+@import '@fontsource/m-plus-rounded-1c/latin-700.css';
+@import '@fontsource/m-plus-rounded-1c/latin-800.css';
+@import '@fontsource/m-plus-rounded-1c/latin-900.css';
+
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+
+/*
+ * Slot @font-face Lokal Kustom (Opsional):
+ * Jika Anda ingin mengganti font bawaan dengan file .ttf / .woff2 lokal dari folder src/assets/fonts/,
+ * cukup taruh file font Anda di src/assets/fonts/ lalu aktifkan blok @font-face di bawah ini.
+ *
+ * @font-face {
+ *   font-family: 'M PLUS Rounded 1c';
+ *   src: url('../assets/fonts/MPLUSRounded1c-ExtraBold.ttf') format('truetype');
+ *   font-weight: 800;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <!-- Puzzle Piece Body (Indigo - Tanpa Bola Mata, siap ditempel Interactive Eyes) -->
+  <path
+    d="M36 28 H56 C56 17 65 11 72 11 C79 11 88 17 88 28 H106 C111 28 115 32 115 37 V58 C105 58 99 65 99 72 C99 79 105 86 115 86 V105 C115 110 111 114 106 114 H86 C86 125 79 131 72 131 C65 131 58 125 58 114 H36 C31 114 27 110 27 105 V84 C16 84 10 78 10 71 C10 64 16 58 27 58 V37 C27 32 31 28 36 28 Z"
+    fill="#4F5D8A"
+    stroke="#242B35"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <!-- Soft top highlight -->
+  <path
+    d="M38 36 H54 M91 36 H104"
+    stroke="#7584B5"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.6"
+  />
+</svg>

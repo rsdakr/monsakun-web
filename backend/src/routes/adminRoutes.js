@@ -5,6 +5,7 @@ import {
   createSession,
   updateSession,
   deleteSession,
+  duplicateSession,
   getSessionQuestionsAdmin,
   createQuestion,
   updateQuestion,
@@ -22,6 +23,7 @@ router.get('/sessions', getSessions);
 router.post('/sessions', createSession);
 router.patch('/sessions/:id', updateSession);
 router.delete('/sessions/:id', deleteSession);
+router.post('/sessions/:id/duplicate', duplicateSession);
 
 // Bank Soal per Sesi (t_soal, t_opsi, t_kunci)
 router.get('/sessions/:sessionId/questions', getSessionQuestionsAdmin);

@@ -5,17 +5,22 @@ dotenv.config();
 
 const { Pool } = pg;
 
+const connectionString =
+  process.env.DATABASE_URL || process.env.NETLIFY_DATABASE_URL || '';
+
+const isServerless = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const isProduction = process.env.NODE_ENV === 'production';
 const requiresSsl =
-  isProduction || (process.env.DATABASE_URL || '').includes('sslmode=require');
+  isProduction || isServerless || connectionString.includes('sslmode=require');
 
 /**
- * Konfigurasi connection pool PostgreSQL (Neon / Netlify DB).
+ * Konfigurasi connection pool PostgreSQL (Lokal / Neon / Netlify DB).
  * Semua query wajib menggunakan parameterized queries ($1, $2, dst.).
  */
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString,
   ssl: requiresSsl ? { rejectUnauthorized: false } : false,
+  max: isServerless ? 5 : 10,
 });
 
 pool.on('error', (err) => {
