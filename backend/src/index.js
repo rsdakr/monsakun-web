@@ -56,7 +56,9 @@ app.use((err, req, res, next) => {
 });
 
 const isDirectRun =
-  process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+  Boolean(import.meta?.url) &&
+  Boolean(process.argv[1]) &&
+  fileURLToPath(import.meta.url) === process.argv[1];
 
 if (isDirectRun && !process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
   app.listen(PORT, () => {
