@@ -1,5 +1,6 @@
 ```mermaid
 sequenceDiagram
+    autonumber
     actor S as Siswa
     participant MB as MonsakunBoard.jsx
     participant PP as PlayPage.jsx
